@@ -3287,7 +3287,7 @@
     'PAGE_SIZE': 100
 }
 </code></pre></div>
-<p>Note that you need to set both the pagination class, and the page size that should be used.  Both <code>DEFAULT_PAGINATION_CLASS</code> and <code>PAGE_SIZE</code> are <code>None</code> by default.</p>
+<p>Note that you need to set both the pagination class, and the page size that should be used, otherwise pagination will not work.  Both <code>DEFAULT_PAGINATION_CLASS</code> and <code>PAGE_SIZE</code> are <code>None</code> by default.</p>
 <p>You can also set the pagination class on an individual view by using the <code>pagination_class</code> attribute. Typically you'll want to use the same pagination style throughout your API, although you might want to vary individual aspects of the pagination, such as default or maximum page size, on a per-view basis.</p>
 <h2 id="modifying-the-pagination-style">Modifying the pagination style<a class="headerlink" href="#modifying-the-pagination-style" title="Permanent link">&para;</a></h2>
 <p>If you want to modify particular aspects of the pagination style, you'll want to override one of the pagination classes, and set the attributes that you want to change.</p>
@@ -3551,7 +3551,7 @@ class CustomPagination(PageNumberPagination):
 <h3 id="drf-extensions">DRF-extensions<a class="headerlink" href="#drf-extensions" title="Permanent link">&para;</a></h3>
 <p>The <a href="https://chibisov.github.io/drf-extensions/docs/"><code>DRF-extensions</code> package</a> includes a <a href="https://chibisov.github.io/drf-extensions/docs/#paginatebymaxmixin"><code>PaginateByMaxMixin</code> mixin class</a> that allows your API clients to specify <code>?page_size=max</code> to obtain the maximum allowed page size.</p>
 <h3 id="drf-proxy-pagination">drf-proxy-pagination<a class="headerlink" href="#drf-proxy-pagination" title="Permanent link">&para;</a></h3>
-<p>The <a href="https://github.com/tuffnatty/drf-proxy-pagination"><code>drf-proxy-pagination</code> package</a> includes a <code>ProxyPagination</code> class which allows to choose pagination class with a query parameter.</p>
+<p>The <a href="https://github.com/tuffnatty/drf-proxy-pagination"><code>drf-proxy-pagination</code> package</a> includes a <code>ProxyPagination</code> class which allows choosing the pagination class with a query parameter.</p>
 <h3 id="link-header-pagination">link-header-pagination<a class="headerlink" href="#link-header-pagination" title="Permanent link">&para;</a></h3>
 <p>The <a href="https://github.com/tbeadle/django-rest-framework-link-header-pagination"><code>django-rest-framework-link-header-pagination</code> package</a> includes a <code>LinkHeaderPagination</code> class which provides pagination via an HTTP <code>Link</code> header as described in <a href="https://docs.github.com/en/rest/guides/traversing-with-pagination">GitHub REST API documentation</a>.</p>
 

@@ -3040,7 +3040,6 @@ this:</p>
     <span class="cm">&lt;!-- needed for adaptive design --&gt;</span>
     <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"utf-8"</span><span class="p">/&gt;</span>
     <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">"viewport"</span> <span class="na">content</span><span class="o">=</span><span class="s">"width=device-width, initial-scale=1"</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">link</span> <span class="na">href</span><span class="o">=</span><span class="s">"https://fonts.googleapis.com/css?family=Montserrat:300,400,700|Roboto:300,400,700"</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span><span class="p">&gt;</span>
     <span class="cm">&lt;!-- ReDoc doesn't change outer page styles --&gt;</span>
     <span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
 <span class="w">      </span><span class="nt">body</span><span class="w"> </span><span class="p">{</span>
@@ -3051,7 +3050,7 @@ this:</p>
   <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
   <span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">redoc</span> <span class="na">spec-url</span><span class="o">=</span><span class="s">'{% url schema_url %}'</span><span class="p">&gt;&lt;/</span><span class="nt">redoc</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://cdn.jsdelivr.net/npm/redoc@next/bundles/redoc.standalone.js"</span><span class="p">&gt;</span><span class="w"> </span><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">script</span> <span class="na">type</span><span class="o">=</span><span class="s">"module"</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://cdn.jsdelivr.net/npm/redoc@3/bundles/redoc.standalone.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
   <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
 </code></pre></div>
@@ -3093,7 +3092,18 @@ in your project's URL conf:</p>
     [ref]: http://example.com/activating-accounts
     """
 </code></pre></div>
-<p>Note that when using viewsets the basic docstring is used for all generated views.  To provide descriptions for each view, such as for the list and retrieve views, use docstring sections as described in <a href="../../api-guide/schemas/#examples">Schemas as documentation: Examples</a>.</p>
+<p>Note that when using viewsets the basic docstring is used for all generated views in the browsable API.  To give each action its own description in the generated OpenAPI schema, split the docstring into sections named after the actions.  Actions without a section of their own use the text before the first section.</p>
+<div class="language-text highlight"><pre><span></span><code>class UserViewSet(viewsets.ModelViewSet):
+    """
+    General description, used for actions without their own section.
+
+    list:
+    Return a list of all users.
+
+    retrieve:
+    Return the given user.
+    """
+</code></pre></div>
 <h4 id="the-options-method">The <code>OPTIONS</code> method<a class="headerlink" href="#the-options-method" title="Permanent link">&para;</a></h4>
 <p>REST framework APIs also support programmatically accessible descriptions, using the <code>OPTIONS</code> HTTP method.  A view will respond to an <code>OPTIONS</code> request with metadata including the name, description, and the various media types it accepts and responds with.</p>
 <p>When using the generic views, any <code>OPTIONS</code> requests will additionally respond with metadata regarding any <code>POST</code> or <code>PUT</code> actions available, describing which fields are on the serializer.</p>
